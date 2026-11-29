@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ffffff;
+  --color-mist: #f7f4fd;
+  --color-ink: #1b1530;
+  --color-ink-2: #5a5272;
+  --color-line: #e7e1f4;
+  --color-lilac: #e9e0fd;
+  --color-violet: #6a3de8;
+  --color-violet-deep: #4b24b8;
+  --color-on-violet: #d8ccf8;
+  --color-ok: #117650;
+  --color-ok-bg: #ddf3e9;
+
+  --shadow-card: 0 1px 0 #e7e1f4, 0 24px 48px -28px rgba(75, 36, 184, 0.38);
+
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Container padrão das seções */
+@utility wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-base leading-[1.6] text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-[1.08] tracking-[-0.02em] text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid #6a3de8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
