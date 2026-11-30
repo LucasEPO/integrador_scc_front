@@ -24,12 +24,14 @@ async function getJson(path: string): Promise<unknown> {
 
 export async function getPlans(): Promise<Plan[]> {
   const data = await getJson('/plans');
-  return Array.isArray(data) && data.length > 0 ? (data as Plan[]) : PLANS_SAMPLE;
+  if (Array.isArray(data)) return data as Plan[];
+  return isDemoMode() ? PLANS_SAMPLE : [];
 }
 
 export async function getReviews(): Promise<Review[]> {
   const data = await getJson('/reviews');
-  return Array.isArray(data) ? (data as Review[]) : REVIEWS_SAMPLE;
+  if (Array.isArray(data)) return data as Review[];
+  return isDemoMode() ? REVIEWS_SAMPLE : [];
 }
 
 export async function forwardToBackend(

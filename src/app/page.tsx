@@ -9,6 +9,8 @@ import { HowItWorks } from '@/sections/HowItWorks/HowItWorks';
 import { Plans } from '@/sections/Plans/Plans';
 import { Reviews } from '@/sections/Reviews/Reviews';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Page() {
   const [plans, reviews] = await Promise.all([getPlans(), getReviews()]);
   const demo = isDemoMode();
