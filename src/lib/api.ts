@@ -13,7 +13,7 @@ async function getJson(path: string): Promise<unknown> {
   try {
     const res = await fetch(`${base}${path}`, {
       headers: { Accept: 'application/json' },
-      next: { revalidate: 60 },
+      cache: 'no-store',
     });
     if (!res.ok) return null;
     return await res.json();
